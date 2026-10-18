@@ -15,13 +15,13 @@ const[showlogin,setShowlogin]=useState(false);
   return(
     <>
     
-        <nav className="w-full fixed top-0 left-0 px-4 md:px-8 py-3 flex items-center justify-around bg-white
+        <nav className="w-full fixed top-0 left-0 px-4 md:px-8 py-3 flex items-center justify-around bg-violet-900
           z-50 ">
            <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-gray-900">
            <span><img src={logo} alt="logo"className="w-9 h-9 object-contain rounded-lg object-cover" /></span> MeetWorld</Link>
 
            <div className="hidden md:flex items-center gap-12 text-gray-800 font-medium">
-              <Link to="/Discover" className="hover:bg-slate-400 rounded transition-colors duration-200" >Discover</Link>
+              <Link to="/Discover" className="hover:bg-violet-400 rounded transition-colors duration-200" >Discover</Link>
         <div> 
           <div className="relative">
           <button onClick={()=>{setShowfeature(!showfeature);
@@ -69,7 +69,9 @@ const[showlogin,setShowlogin]=useState(false);
            <div className="hidden md:flex items-center gap-6">
            <div> 
             {!isLogedin ?(
-            <button onClick={()=>setShowlogin(true)}>Login</button>
+            <button onClick={()=>setShowlogin(true)} className="bg-violet-800 rounded text-xl w-full px-2 shadow 
+                                                                shadow-violet-400 hover:shadow-lg"
+            >Login</button>
               ):(
                   <button>Logout</button>
                 )
