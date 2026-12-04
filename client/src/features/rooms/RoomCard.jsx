@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 export function RoomCard({id,room}){
     return(
         <>
@@ -14,8 +15,8 @@ export function RoomCard({id,room}){
         <p className="mt-5 flex items-center gap-2 text-sm text-slate-300 ">
             <span>👥</span><span>{room.user}people</span></p>
 
-        <button className="mt-6 w-full rounded-xl bg-violet-700 px-4 py-2 font-semibold
-        text-white transition hover:bg-violet-600">Join Room</button>
+        <Link to="/Voiceroom" className="mt-6 block w-full rounded-xl text-center bg-violet-700 px-4 py-2 font-semibold
+        text-white transition hover:bg-violet-600 ">Join Room</Link>
       </div>
         
         </>

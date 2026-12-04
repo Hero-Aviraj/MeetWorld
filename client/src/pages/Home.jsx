@@ -1,6 +1,7 @@
 import { Navbar } from "../components/Navbar";
 import { Link } from "react-router-dom";
 import heroicon from "../assets/page_png/hero.png"
+import VoiceRoom from "./Voiceroom";
 
 
 export default function Home(){
@@ -23,7 +24,7 @@ export default function Home(){
                 from another part of the world with different culture and background.</p>
                 </div>
               <div className="flex flex-wrap gap-4 ">
-               <Link to="/chat" className="mt-2 font-semibold  px-5 py-3.5 rounded-[10px] 
+               <Link to="/VoiceRoom" className="mt-2 font-semibold  px-5 py-3.5 rounded-[10px] 
                bg-indigo-400 hover:bg-white hover:-translate-y-0.5 transition-transform">Start a conversation</Link> 
                
                 <Link to="/RoomList"className="mt-2 font-semibold  px-5 py-3.5 rounded-[10px] 
