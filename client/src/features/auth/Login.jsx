@@ -5,6 +5,7 @@ function Login({isOpen,onClose}){
    const[email,setEmail]=useState("");
    const[password,setPassword]=useState("");
    const[loading,setLoading]=useState(false);
+   const[showPassword,setShowPassword]=useState(false)
    const[error,setError]=useState("");
    
     
@@ -54,7 +55,7 @@ function Login({isOpen,onClose}){
 
              <div className="flex flex-col gap-1">
                <label htmlFor="password" >password</label>
-               <input type="password" value={password} onChange={(e)=>setPassword(e.target.value)}
+               <input type={showPassword ? "text":"password"} value={password} onChange={(e)=>setPassword(e.target.value)}
                 placeholder="password" required className=" border rounded px-3 py-2 outline-none focus:ring"/>
              </div>
 
