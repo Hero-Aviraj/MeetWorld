@@ -1,36 +1,39 @@
 import profileIcon from "../assets/nav_pngs/profile_icon.png";
 import { useAuth } from "../features/auth/AuthContext";
+import { ChevronDown } from "lucide-react";
 import logo from "../assets/nav_pngs/logo.png"
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import Login from "../features/auth/Login";
 
 export function Navbar(){
-  const {isLogedin} =useAuth();
+const {isLogedin} =useAuth();
 const[showfeature,setShowfeature]=useState(false)
 const[showmore,setShowmore]=useState(false)
 const[mobileOpen,setMobileOpen]=useState(false)
 const[showlogin,setShowlogin]=useState(false);
-
+          
+   const navlink="text-sm font-medium text-slate-300 transition hover:text-white"
   return(
     <>
-    
-        <nav className="w-full fixed top-0 left-0 px-4 md:px-8 py-3 flex items-center justify-around bg-violet-900
-          z-50 ">
-           <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-gray-900">
-           <span><img src={logo} alt="logo"className="w-9 h-9 object-contain rounded-lg object-cover" /></span> MeetWorld</Link>
+     <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#10091f]/85 backdrop-blur-2xl">
+      <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 m:px-8 lg:px-10">
+          <div  className="flex items-center gap-2 text-xl font-extrabold text-gray-900">
+          <span><img src={logo} alt="logo"className="w-9 h-9 object-contain rounded-lg object-cover" />
+             </span> MeetWorld</div>
 
-           <div className="hidden md:flex items-center gap-12 text-gray-800 font-medium">
-              <Link to="/Discover" className="hover:bg-violet-400 rounded transition-colors duration-200" >Discover</Link>
-        <div> 
-          <div className="relative">
-          <button onClick={()=>{setShowfeature(!showfeature);
-            setShowmore(false);
-          }}
-           className="flex items-center gap-1 hover:bg-slate-400 rounded transition-colors duration-200  ">
-            Features <span className={`text-xs transition-transform duration-200
-               ${showfeature? "rotate-180" :"" }`}>▾</span></button>
-          {showfeature &&(
+          <div className=" hidden items-center gap-8 md:flex">
+              <a className={navlink} href="#home"> Home</a>
+              <a className={navlink} href="#Discover">Discover</a>
+            
+            <div className="relative">
+             <button onClick={()=>{setShowfeature(!showfeature); setShowmore(false); }}
+             aria-expanded={showfeature}
+             className={`${navlink} flex items-center gap-1.5`}>
+             Features 
+             <ChevronDown className={`h-4 w-4 transition-transform ${showfeature? "rotate-180" : "" }`}/>
+             </button>
+             {showfeature &&(
             <ul className={`absolute animate-slide-down top-full mt-3 bg-blue-200 
               shadow-lg rounded-lg py-2 w-40 origin-top transition-all duration-200 
             ${showfeature ? " opacity-100 scale-100 translate-y-0":"opacity-0 scale-95 -translate-y-1 pointer-events-none "}`}>
@@ -41,36 +44,16 @@ const[showlogin,setShowlogin]=useState(false);
           </ul>
           )}
         </div> 
-          </div>
-
-       <div> 
-        <div className="relative">
-          <button onClick={()=>{setShowmore(!showmore);
-            setShowfeature(false);
-          }} 
-          className="flex items-center gap-1 hover:bg-slate-400 rounded transition-colors duration-200 ">
-            More <span className={`text-xs transition-transform duration-200 
-              ${showmore? "rotate-180" :"" }`}>▾</span></button>
-          {showmore && ( 
-            <ul className={`absolute top-full animate-slide-down mt-3 left-0 bg-blue-200 shadow-lg 
-              rounded-lg py-2 w-40 rigin-top transition-all duration-200 ${
-              showmore ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 -translate-y-1 pointer-events-none"}
-             `}>
-            <li><Link to="/About" className="block px-2 py-2 hover:bg-slate-300 transition-colors">About This App</Link></li>
-            <li><Link to="/Working" className="block px-2 py-2 hover:bg-slate-300 transition-colors">working</Link></li>
-          </ul>
-          )}
-          
-        </div> 
-        
-          </div>
-          
+         <a className={navlink} href="how-it-works">
+          How it work
+         </a>
           </div>
            <div className="hidden md:flex items-center gap-6">
            <div> 
             {!isLogedin ?(
-            <button onClick={()=>setShowlogin(true)} className="bg-violet-800 rounded text-xl w-full px-2 shadow 
-                                                                shadow-violet-400 hover:shadow-lg"
+            <button onClick={()=>setShowlogin(true)} 
+            className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 transition 
+                       hover:bg-white/[0.06] hover:text-white "
             >Login</button>
               ):(
                   <button>Logout</button>
@@ -87,7 +70,7 @@ const[showlogin,setShowlogin]=useState(false);
               transition-transform duration-200" /></button>
               )}
            </div>
-           <Login isOpen={showlogin} onClose={()=>setShowlogin(false)}/>
+           
 {/*hambarger*/}
 
            { <button
@@ -141,7 +124,8 @@ const[showlogin,setShowlogin]=useState(false);
         </div>
       </div> }
         </nav>
-    
+        </header>
+    <Login isOpen={showlogin} onClose={()=>setShowlogin(false)}/>
     </>
   )
 
