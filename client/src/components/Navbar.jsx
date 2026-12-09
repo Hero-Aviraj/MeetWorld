@@ -1,13 +1,18 @@
 import profileIcon from "../assets/nav_pngs/profile_icon.png";
 import { useAuth } from "../features/auth/AuthContext";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown,Mic,MessageCircle,Video} from "lucide-react";
 import logo from "../assets/nav_pngs/logo.png"
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import Login from "../features/auth/Login";
-
+import VoiceRoom from "../pages/Voiceroom";
+ const features=[
+  {name:"VoiceRoom",path:"/voiceRoom",icon:Mic},
+  {name:"Chat",path:"/RoomChat",icon:MessageCircle},
+  {name:"Videocall",path:"/Videocall" ,icon:Video}
+ ];
 export function Navbar(){
-const {isLogedin} =useAuth();
+const {isLogedin} =useAuth(); 
 const[showfeature,setShowfeature]=useState(false)
 const[showmore,setShowmore]=useState(false)
 const[mobileOpen,setMobileOpen]=useState(false)
@@ -20,7 +25,10 @@ const[showlogin,setShowlogin]=useState(false);
       <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 m:px-8 lg:px-10">
           <div  className="flex items-center gap-2 text-xl font-extrabold text-gray-900">
           <span><img src={logo} alt="logo"className="w-9 h-9 object-contain rounded-lg object-cover" />
-             </span> MeetWorld</div>
+             </span>
+             <span className="text-xl font-bold tracking-tight text-white">Meet
+              <span className="text-violet-400">World</span></span>
+             </div>
 
           <div className=" hidden items-center gap-8 md:flex">
               <a className={navlink} href="#home"> Home</a>
@@ -34,14 +42,30 @@ const[showlogin,setShowlogin]=useState(false);
              <ChevronDown className={`h-4 w-4 transition-transform ${showfeature? "rotate-180" : "" }`}/>
              </button>
              {showfeature &&(
-            <ul className={`absolute animate-slide-down top-full mt-3 bg-blue-200 
-              shadow-lg rounded-lg py-2 w-40 origin-top transition-all duration-200 
-            ${showfeature ? " opacity-100 scale-100 translate-y-0":"opacity-0 scale-95 -translate-y-1 pointer-events-none "}`}>
+            <div className="absolute left-0 top-full mt-4 w-64 rounded-2xl border border-white/10 bg-[#1b1230]
+             p-2 shadow-2xl shadow-black/40">
+             {features.map((feature)=>{
+              const Icon= feature.icon;
+           
+              return(
+                <Link key={feature.path}
+                      to={feature.path}
+                      onClick={()=>setShowfeature(false)}
+                       className="flex items-center gap-3 rounded-xl p-3
+                      transition-colors duration-200 hover:bg-white/[0.06]">
 
-            <li><Link to="/Voiceroom" className="block px-2 py-2 hover:bg-slate-300 transition-colors">VoiceRoom</Link></li>
-            <li><Link to="/Chat" className="block px-2 py-2 hover:bg-slate-300 transition-colors">Chat</Link></li>
-            <li><Link to="/Videocall" className="block px-2 py-2 hover:bg-slate-300 transition-colors">Videocall</Link></li>
-          </ul>
+                     <span className="">
+                      <Icon className="h-4 w-4 text-white"/>
+                     </span>
+                        
+                     <span className="text-sm font-medium text-white">
+                        {feature.name} 
+                     </span>
+                </Link>
+              )
+             })}
+            
+          </div>
           )}
         </div> 
          <a className={navlink} href="how-it-works">
@@ -87,7 +111,7 @@ const[showlogin,setShowlogin]=useState(false);
 
 
       { <div
-        className={`md:hidden absolute top-full left-0 w-full bg-emerald-200 shadow-lg 
+        className={`md:hidden absolute top-full left-0 w-full bg-slate-200 shadow-lg 
           overflow-hidden transition-all duration-300 ease-in-out ${
           mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
