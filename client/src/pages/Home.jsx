@@ -2,7 +2,7 @@ import { Navbar } from "../components/Navbar";
 import { Link } from "react-router-dom";
 import heroicon from "../assets/page_png/hero.png"
 import RoomChat from "../features/rooms/RoomChat";
-import {Mic,MessageCircle} from "lucide-react";
+import {Mic,MessageCircle,ShieldCheck,Sparkle} from "lucide-react";
 import Discover from "../components/Discover";
 
 export default function Home(){
@@ -22,10 +22,10 @@ export default function Home(){
                        lg:grid-cols-[1.02fr_0.98fr] lg:px-10 lg:pb-32 lg:pt-24">
        
         <div className="animate-fade-up">
-          <p className=" mt-8 mb-5 inline-flex rounded-full border border-violet-400/20 text-violet-300 
-          bg-violet-400/10 px-4 py-2 text-sm font-medium">
-                       
-          Connect without borders</p>
+           <p className=" mt-8 mb-5 inline-flex rounded-full border border-violet-400/20 text-violet-300 
+                         bg-violet-400/10 px-4 py-2 text-sm font-medium"> 
+                         <Sparkle className="h-3.5 w-3.5"/>         
+              Connect without borders</p>
           <h1 className="max-w-2xl text-4xl font-fold leading-[1.12] text-white tracking-[-0.045em] sm:text-5xl lg:text[64px]">
             Meet the {" "}
              <span className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-violet-400 bg-clip-text text-transparent">
@@ -55,12 +55,26 @@ export default function Home(){
                     Explore voice rooms
             </Link>
           </div>
-          {/* <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-4 border-t border-white/[0.08] pt-6">
-
-          </div> */}
-
-          {/*right side  */}
+           <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-4 border-t border-white/[0.08] pt-6">
+             <div>
+                <div>
+                  <p className="text-sm font-semibold text-white">
+                     A world of possibilities
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                      Your next conversation starts here
+                  </p>
+                </div>
+             </div>
+                <span className="hidden h-8 w-px bg-white/10 sm:block" />
+               <div className="flex items-center gap-1 text-xs text-slate-400">
+                  <ShieldCheck className="h-4 w-3 text-slate-300"/>
+                  Connect at your own pace
+               </div>
+          </div> 
         </div>
+            
+          {/*right side  */}
          <div className="relative mx-auto w-full max-w-[520px] ">
           <div className="absolute -inset-6 rounded-[3rem] bg-violet-600/15 blur-3xl">
             <div className="reletive overflow-hidden rounded-[28px] border border-white/[0.12] bg-[#1a112a]/95 
